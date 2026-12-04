@@ -21,7 +21,15 @@ Objectif : trouver un algorithme qui détecte de façon fiable les zones de reto
 | 6 | Réaction aux zones vs niveaux au hasard, à pénétration égale | résistances +4,7 pts (z = 2,4) en développement → **−12,0 pts (z = −2,3) sur le verrou 2019–2026** | rejeté |
 | 7 | Séries de marché (S&P 500, Nasdaq 100, DAX, VIX, EUR/USD, taux US, Brent, or) ajoutées au modèle | AUC 0,52–0,54, pas d'amélioration ; balayage de 144 tests : 6 avec |t| > 2 pour ~7 attendus par hasard | échec |
 | 8 | Hypothèse « pic de VIX + CAC survendu → Call » | 1991–2018 : −0,08 R (n = 42) ; 2019–2026 : +0,77 R (n = 15) | incohérent, non retenu |
+| 10a | Analogues historiques (k = 50 configurations de 20 séances, base CAC 1991–2018), validés sur DAX, S&P 500, Nasdaq 100, Euro Stoxx 50 | corrélation positive au premier passage, due à une fuite (analogues de la même date) ; après exclusion de ±45 jours : corrélations −0,03 à +0,04 | échec |
+| 10b | « Langage des bougies » (mots de 3 séances, 6 symboles) découvert sur le CAC | CAC t = 2,7 en découverte ; autres indices t = −0,2 à +0,7 | échec |
+| 10c | Régime fractal (variance ratio) × retournement RSI 2 | filtre de régime incohérent d'un indice à l'autre ; la règle RSI 2 seule fonctionne sur S&P 500 (2019–2026 : +0,45 R, t = 3,2) et Nasdaq 100 (+0,33 R, t = 2,3), pas sur CAC, DAX, Euro Stoxx 50 | non applicable au CAC |
+| 10d | Calendrier : tournant de mois, semaine d'échéance | tournant de mois net avant 2005 (t = 2 à 2,7 sur 4 indices), quasi nul depuis ; semaine d'échéance : rien | effet disparu |
 | 9 | Retour à la moyenne court terme (famille RSI 2, 6 règles fixées à l'avance, sortie clôture > / < MM5) | développement positif sur les deux moitiés (règle L2 : t = 2,5 puis 3,1, 71–84 % de gagnants) → **verrou 2019–2026 : les 6 règles négatives** (L2 −0,15 R, 58 % de gagnants, n = 31) | rejeté |
+
+## Validation croisée
+
+Depuis l'étude 10, une règle découverte sur le CAC 1991–2018 est figée puis jugée sur DAX, S&P 500, Nasdaq 100 et Euro Stoxx 50 (jamais utilisés pour la sélection), avec exclusion de toute information de la même date.
 
 ## État
 
