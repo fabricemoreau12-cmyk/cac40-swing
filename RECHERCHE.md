@@ -1,0 +1,29 @@
+# Journal de recherche — signaux de retournement CAC 40 (daily / hebdo)
+
+Objectif : trouver un algorithme qui détecte de façon fiable les zones de retournement du CAC 40 à partir de données journalières.
+
+## Protocole
+
+- Résultat mesuré : trade réel, entrée à l'ouverture suivante, objectif +2 ATR, stop −1 ATR (prioritaire si touché le même jour), 15 séances maximum, 3 points de frais. Résultat en R.
+- Développement : 1991–2018 (sélection 1991–2012, validation 2013–2018 selon les études).
+- Verrou : 2019–2026, ouvert une seule fois par hypothèse fixée à l'avance.
+- « Fiable » = avantage qui tient hors échantillon et ressort du hasard (t ≥ 2, comparaison à des sélections aléatoires).
+
+## Études (04/12/2026)
+
+| # | Approche | Résultat hors échantillon | Verdict |
+|---|---|---|---|
+| 1 | 34 voyants pondérés (score daily / hebdo), walk-forward 8 ans → 2 ans | zones « très vert » mieux que la moyenne, t = 0,8–1,3 | non démontré |
+| 2 | 128 conditions, ~350 000 combinaisons (1 à 3) par sens, sélection 1991–2012 | corrélation de rang train / test −0,17 (Call), −0,19 (Put) ; top 20 Calls −0,04 R | échec |
+| 3 | Indicateur maison de confluence (11 familles de niveaux), 10 273 contacts | aucune relation entre confluence et réaction | échec |
+| 4 | Gradient boosting, 170 variables, réentraînement annuel 2003–2026 | Calls du décile haut +0,19 R (n = 93) ; 8 % des sélections au hasard font aussi bien ; Puts −0,23 R | non démontré |
+| 5 | « Le niveau tient-il ? » (modèle sur les contacts) | AUC 0,505 | échec |
+| 6 | Réaction aux zones vs niveaux au hasard, à pénétration égale | résistances +4,7 pts (z = 2,4) en développement → **−12,0 pts (z = −2,3) sur le verrou 2019–2026** | rejeté |
+| 7 | Séries de marché (S&P 500, Nasdaq 100, DAX, VIX, EUR/USD, taux US, Brent, or) ajoutées au modèle | AUC 0,52–0,54, pas d'amélioration ; balayage de 144 tests : 6 avec |t| > 2 pour ~7 attendus par hasard | échec |
+| 8 | Hypothèse « pic de VIX + CAC survendu → Call » | 1991–2018 : −0,08 R (n = 42) ; 2019–2026 : +0,77 R (n = 15) | incohérent, non retenu |
+
+## État
+
+Aucun signal de retournement fiable trouvé. La meilleure base mesurée reste le système de l'application « Zones & signaux » (règles A ou B, MM200 montante, stop initial 1 ATR, stop suiveur 2 ATR) : +0,33 R par trade sur 70 trades, 2000–2026.
+
+Le verrou 2019–2026 a servi pour l'hypothèse 6 (et 8). Les prochaines hypothèses devront être testées sur des données postérieures au 04/12/2026, collectées chaque soir par le workflow (`data/marches/`).
