@@ -21,9 +21,10 @@ Objectif : trouver un algorithme qui détecte de façon fiable les zones de reto
 | 6 | Réaction aux zones vs niveaux au hasard, à pénétration égale | résistances +4,7 pts (z = 2,4) en développement → **−12,0 pts (z = −2,3) sur le verrou 2019–2026** | rejeté |
 | 7 | Séries de marché (S&P 500, Nasdaq 100, DAX, VIX, EUR/USD, taux US, Brent, or) ajoutées au modèle | AUC 0,52–0,54, pas d'amélioration ; balayage de 144 tests : 6 avec |t| > 2 pour ~7 attendus par hasard | échec |
 | 8 | Hypothèse « pic de VIX + CAC survendu → Call » | 1991–2018 : −0,08 R (n = 42) ; 2019–2026 : +0,77 R (n = 15) | incohérent, non retenu |
+| 9 | Retour à la moyenne court terme (famille RSI 2, 6 règles fixées à l'avance, sortie clôture > / < MM5) | développement positif sur les deux moitiés (règle L2 : t = 2,5 puis 3,1, 71–84 % de gagnants) → **verrou 2019–2026 : les 6 règles négatives** (L2 −0,15 R, 58 % de gagnants, n = 31) | rejeté |
 
 ## État
 
 Aucun signal de retournement fiable trouvé. La meilleure base mesurée reste le système de l'application « Zones & signaux » (règles A ou B, MM200 montante, stop initial 1 ATR, stop suiveur 2 ATR) : +0,33 R par trade sur 70 trades, 2000–2026.
 
-Le verrou 2019–2026 a servi pour l'hypothèse 6 (et 8). Les prochaines hypothèses devront être testées sur des données postérieures au 04/12/2026, collectées chaque soir par le workflow (`data/marches/`).
+Le verrou 2019–2026 a servi pour les hypothèses 6, 8 et 9. Les prochaines hypothèses devront être testées sur des données postérieures au 04/12/2026, collectées chaque soir par le workflow (`data/marches/`).
