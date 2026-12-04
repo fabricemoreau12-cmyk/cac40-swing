@@ -38,7 +38,7 @@ Depuis l'étude 10, une règle découverte sur le CAC 1991–2018 est figée pui
 
 - **H1 — repli hebdo en tendance haussière (CAC 40)** : à la clôture du vendredi, si (bougie de la semaine baissière de plus de 1 ATR hebdo ET clôture > MM40 hebdo) OU (3 semaines de baisse consécutives ET MM40 hebdo plus haute qu'il y a 4 semaines) → Call à l'ouverture du lundi, objectif +2 ATR hebdo, stop −1 ATR hebdo, 10 semaines maximum, un seul trade à la fois (10 semaines entre deux entrées). Environ 2 signaux par an. Règle figée : aucune modification autorisée avant le verdict.
 
-- **H2 — échec des retournements baissiers (CAC 40)** : après un signal « 4 éléments » baissier (contact d'une résistance à ±0,5 ATR du dernier sommet confirmé + bougie baissière + stochastique %K qui recroise %D à la baisse, ces trois conditions dans les 3 dernières séances, + histogramme MACD en baisse), le Put perd davantage qu.un Put pris au hasard. Test futur : résultat moyen du Put (stop 1 ATR, suiveur 2 ATR) sur ces signaux < résultat d'un Put au hasard. Conséquence pratique attendue : ne pas prendre de Put sur ces configurations.
+- **H2 — échec des retournements baissiers (CAC 40)** : après un signal « 4 éléments » baissier (contact d'une résistance à ±0,5 ATR du dernier sommet confirmé + bougie baissière + stochastique %K qui recroise %D à la baisse, ces trois conditions dans les 3 dernières séances, + histogramme MACD en baisse), le Put perd davantage qu'un Put pris au hasard. Test futur : résultat moyen du Put (stop 1 ATR, suiveur 2 ATR) sur ces signaux < résultat d'un Put au hasard. Conséquence pratique attendue : ne pas prendre de Put sur ces configurations.
 
 ## État
 
