@@ -37,6 +37,10 @@ jobs:
           MAIL_TO: ${{ secrets.MAIL_TO }}
         run: python src/cac40_swing.py --out data/cac40_swing.json --email
 
+      - name: Séries de contexte de marché (recherche)
+        continue-on-error: true
+        run: python src/marches.py --out data/marches
+
       - name: Publier le résultat dans le dépôt
         run: |
           git config user.name "github-actions[bot]"
