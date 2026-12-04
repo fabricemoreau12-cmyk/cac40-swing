@@ -25,11 +25,16 @@ Objectif : trouver un algorithme qui détecte de façon fiable les zones de reto
 | 10b | « Langage des bougies » (mots de 3 séances, 6 symboles) découvert sur le CAC | CAC t = 2,7 en découverte ; autres indices t = −0,2 à +0,7 | échec |
 | 10c | Régime fractal (variance ratio) × retournement RSI 2 | filtre de régime incohérent d'un indice à l'autre ; la règle RSI 2 seule fonctionne sur S&P 500 (2019–2026 : +0,45 R, t = 3,2) et Nasdaq 100 (+0,33 R, t = 2,3), pas sur CAC, DAX, Euro Stoxx 50 | non applicable au CAC |
 | 10d | Calendrier : tournant de mois, semaine d'échéance | tournant de mois net avant 2005 (t = 2 à 2,7 sur 4 indices), quasi nul depuis ; semaine d'échéance : rien | effet disparu |
+| 11 | Bougies hebdomadaires : 51 conditions, 766 règles (seules + paires), trade +2 / −1 ATR hebdo sur 10 semaines, découverte CAC 1991–2018, juges DAX / Euro Stoxx 50 | structure transmissible (corrélation de rang CAC ↔ DAX +0,13 Calls, +0,24 Puts). Candidate « repli hebdo en tendance haussière » (voir H1) : CAC +0,30 / +0,28 / +0,83 R sur 1985–2004 / 2005–2018 / 2019–2026 (n = 65, t = 2,2) ; DAX +0,55 R (t = 2,0) ; Euro Stoxx 50 +0,22 R ; S&P 500 mitigé ; Nasdaq 100 négatif. Puts : les meilleures règles échouent sur CAC 2019–2026 | **candidate, non démontrée** (choisie parmi 766 règles) |
 | 9 | Retour à la moyenne court terme (famille RSI 2, 6 règles fixées à l'avance, sortie clôture > / < MM5) | développement positif sur les deux moitiés (règle L2 : t = 2,5 puis 3,1, 71–84 % de gagnants) → **verrou 2019–2026 : les 6 règles négatives** (L2 −0,15 R, 58 % de gagnants, n = 31) | rejeté |
 
 ## Validation croisée
 
 Depuis l'étude 10, une règle découverte sur le CAC 1991–2018 est figée puis jugée sur DAX, S&P 500, Nasdaq 100 et Euro Stoxx 50 (jamais utilisés pour la sélection), avec exclusion de toute information de la même date.
+
+## Hypothèses enregistrées pour test sur données futures (à partir du 05/12/2026)
+
+- **H1 — repli hebdo en tendance haussière (CAC 40)** : à la clôture du vendredi, si (bougie de la semaine baissière de plus de 1 ATR hebdo ET clôture > MM40 hebdo) OU (3 semaines de baisse consécutives ET MM40 hebdo plus haute qu'il y a 4 semaines) → Call à l'ouverture du lundi, objectif +2 ATR hebdo, stop −1 ATR hebdo, 10 semaines maximum, un seul trade à la fois (10 semaines entre deux entrées). Environ 2 signaux par an. Règle figée : aucune modification autorisée avant le verdict.
 
 ## État
 
